@@ -21,5 +21,5 @@ export const DOWNLOAD_URLS = {
   macos: `${GITHUB_URL}/releases`,
   tvos: 'https://apps.apple.com/app/chitv-%E6%92%AD%E6%94%BE%E5%99%A8/id6823914003',
   android: 'https://downloads.chitv.fit/chitv-app-release.apk',
-  androidGithub: 'https://github.com/mutse/chitv-app/releases/download/v0.1.5/app-release.apk',
+  androidGithub: 'https://github.com/mutse/chitv-app/releases/download/v0.1.6/app-release.apk',
 } as const
