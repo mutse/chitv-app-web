@@ -11,7 +11,7 @@ const slides = [
   { key: 'settings', ios: 'iphone_settings.jpg', tvos: 'appletv_settings.jpg', icon: Settings },
 ] as const
 
-export function AppleShowcase({ platform, visible }: { platform: 'ios' | 'tvos'; visible: boolean }) {
+export function AppleShowcase({ platform }: { platform: 'ios' | 'tvos' }) {
   const { t } = useTranslation()
   const [active, setActive] = useState(0)
   const isTv = platform === 'tvos'
@@ -37,12 +37,12 @@ export function AppleShowcase({ platform, visible }: { platform: 'ios' | 'tvos';
               >
                 <div className="flex min-w-0 justify-center">
                   <img
-                    src={visible || active === index ? `/screenshots/${slide[platform]}` : undefined}
+                    src={`/screenshots/${slide[platform]}`}
                     width={isTv ? 2520 : 1524}
                     height={isTv ? 1575 : 2792}
                     alt={t(labelKey(key))}
                     className={`max-w-full rounded-2xl border border-black/5 object-contain shadow-lg ${isTv ? 'h-auto w-full' : 'h-[270px] w-auto @min-[420px]:h-[340px]'}`}
-                    loading={isTv && active !== index ? 'lazy' : undefined}
+                    loading={active === index ? 'eager' : 'lazy'}
                     draggable={false}
                   />
                 </div>
