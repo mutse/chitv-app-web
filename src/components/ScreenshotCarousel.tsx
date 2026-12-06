@@ -86,7 +86,7 @@ export function ScreenshotCarousel() {
               aria-hidden={active !== index}
               inert={active !== index}
             >
-              <AppleShowcase platform={id} visible={active === index} />
+              <AppleShowcase platform={id} />
             </div>
           ))}
         </div>
