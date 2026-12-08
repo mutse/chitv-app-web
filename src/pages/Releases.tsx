@@ -26,6 +26,22 @@ export function Releases() {
             <div className="space-y-8">
             <article className="rounded-2xl border border-black/10 bg-surface p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <h2 className="text-2xl font-bold">v0.1.6</h2>
+                <time dateTime="2026-12-05" className="text-sm text-text-secondary">
+                  {new Intl.DateTimeFormat(localeTags[locale], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-12-05T00:00:00Z'))}
+                </time>
+              </div>
+              <ul className="list-disc pl-5 space-y-3 text-text-secondary leading-relaxed">
+                {Array.from({ length: 13 }, (_, index) => index + 1).map((item) => (
+                  <li key={item}>{t(`releases.android.016.${item}`)}</li>
+                ))}
+              </ul>
+              <a href={`${CHANGELOG_URL}/tag/v0.1.6`} target="_blank" rel="noopener noreferrer" className="inline-block mt-8 text-primary underline underline-offset-4">
+                {t('releases.source')}
+              </a>
+            </article>
+            <article className="rounded-2xl border border-black/10 bg-surface p-6 sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <h2 className="text-2xl font-bold">v0.1.5</h2>
                 <time dateTime="2026-11-05" className="text-sm text-text-secondary">
                   {new Intl.DateTimeFormat(localeTags[locale], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-11-05T00:00:00Z'))}
