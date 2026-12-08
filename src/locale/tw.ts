@@ -348,7 +348,7 @@ export const tw: Record<string, string> = {
   'help.apple.download.content': 'iOS 與 tvOS 版已上架 App Store，可直接下載；macOS 版下載連結尚未公布，請以官網為準。',
   'help.apple.sources.title': '新增片源',
   'help.apple.sources.content': 'ChiTV 支援管理 Apple CMS 與 VOD 格式片源。新增後可以搜尋已設定的片源、瀏覽影片和劇集，選擇劇集和播放線路，觀看進度會自動保留。',
-  'help.apple.sources.step1': "在「來源」頁面點選「+ 新增來源」按鈕或右上角的「+」按鈕。",
+  'help.apple.sources.step1': "在「設定」的「視頻源管理」頁面點選「+ 新增來源」按鈕或右上角的「+」按鈕。",
   'help.apple.sources.step2': "在彈出的「新增來源」頁面填寫「來源名稱」和「API 位址」（僅支援 VOD 或 CMS 來源，例如 https://cms-provide.mutse.top/api.php/provide/vod/）。",
   'help.apple.sources.step3': "最後點選「新增來源」頁面的「新增」按鈕。",
   'help.apple.sync.title': '同步與播放',

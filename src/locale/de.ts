@@ -348,7 +348,7 @@ export const de: Record<string, string> = {
   'help.apple.download.content': "Die iOS- und tvOS-Versionen kannst du im App Store herunterladen. Der Downloadlink für macOS ist noch nicht veröffentlicht. Den aktuellen Stand findest du auf der offiziellen Website.",
   'help.apple.sources.title': "Videoquellen hinzufügen",
   'help.apple.sources.content': "ChiTV unterstützt Quellen im Apple-CMS- und VOD-Format. Nach dem Hinzufügen kannst du deine Quellen durchsuchen, in Filmen und Serien stöbern und eine Folge und Wiedergabequelle wählen. Dein Wiedergabefortschritt wird automatisch gespeichert.",
-  'help.apple.sources.step1': "Tippe auf der Seite „Quellen“ auf „+ Quelle hinzufügen“ oder oben rechts auf „+“.",
+  'help.apple.sources.step1': "Öffne in den „Einstellungen“ die Seite „Videoquellen verwalten“ und tippe auf „+ Quelle hinzufügen“ oder oben rechts auf „+“.",
   'help.apple.sources.step2': "Gib auf der Seite „Quelle hinzufügen“ den „Quellennamen“ und die „API-URL“ ein (nur VOD- oder CMS-Quellen, zum Beispiel https://cms-provide.mutse.top/api.php/provide/vod/).",
   'help.apple.sources.step3': "Tippe zum Schluss auf der Seite „Quelle hinzufügen“ auf „Hinzufügen“.",
   'help.apple.sync.title': "Synchronisierung und Wiedergabe",

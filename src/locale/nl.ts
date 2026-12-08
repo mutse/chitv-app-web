@@ -348,7 +348,7 @@ export const nl: Record<string, string> = {
   'help.apple.download.content': "Je kunt de iOS- en tvOS-versies downloaden in de App Store. De downloadlink voor macOS is nog niet gepubliceerd. Kijk op de officiële website voor het laatste nieuws.",
   'help.apple.sources.title': "Videobronnen toevoegen",
   'help.apple.sources.content': "ChiTV ondersteunt bronnen in Apple CMS- en VOD-formaat. Nadat je bronnen hebt toegevoegd, kun je ze doorzoeken, door films en series bladeren en een aflevering en afspeelbron kiezen. Je kijkvoortgang wordt automatisch bewaard.",
-  'help.apple.sources.step1': "Tik op de pagina ‘Bronnen’ op ‘+ Bron toevoegen’ of op de knop ‘+’ rechtsboven.",
+  'help.apple.sources.step1': "Open ‘Videobronnen beheren’ in ‘Instellingen’ en tik op ‘+ Bron toevoegen’ of op de knop ‘+’ rechtsboven.",
   'help.apple.sources.step2': "Vul op het scherm ‘Bron toevoegen’ de ‘Bronnaam’ en ‘API-URL’ in (alleen VOD- of CMS-bronnen, bijvoorbeeld https://cms-provide.mutse.top/api.php/provide/vod/).",
   'help.apple.sources.step3': "Tik tot slot op ‘Toevoegen’ op het scherm ‘Bron toevoegen’.",
   'help.apple.sync.title': "Synchroniseren en afspelen",

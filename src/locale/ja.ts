@@ -348,7 +348,7 @@ export const ja: Record<string, string> = {
   'help.apple.download.content': 'iOS 版と tvOS 版は App Store で公開中です。macOS 版のダウンロードリンクはまだ公開されていません。公式サイトの情報をご確認ください。',
   'help.apple.sources.title': 'ソースの追加',
   'help.apple.sources.content': 'ChiTV は Apple CMS と VOD 形式のソース管理に対応しています。追加したソースを検索し、映画やシリーズを閲覧できます。エピソードや再生先を選択でき、視聴の進み具合は自動で保存されます。',
-  'help.apple.sources.step1': "「ソース」画面で「+ ソースを追加」または右上の「+」ボタンを押します。",
+  'help.apple.sources.step1': "「設定」の「動画ソース管理」画面で「+ ソースを追加」または右上の「+」ボタンを押します。",
   'help.apple.sources.step2': "表示された「ソースを追加」画面で「ソース名」と「API URL」を入力します（VOD または CMS 形式のソースのみ対応。例：https://cms-provide.mutse.top/api.php/provide/vod/）。",
   'help.apple.sources.step3': "最後に「ソースを追加」画面の「追加」ボタンを押します。",
   'help.apple.sync.title': '同期と再生',

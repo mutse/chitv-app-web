@@ -348,7 +348,7 @@ export const fr: Record<string, string> = {
   'help.apple.download.content': 'Les versions iOS et tvOS sont disponibles sur l’App Store ; le lien de téléchargement pour macOS n’est pas encore publié, veuillez vous référer au site officiel.',
   'help.apple.sources.title': 'Ajouter des sources',
   'help.apple.sources.content': 'ChiTV permet de gérer des sources au format Apple CMS ou VOD. Une fois vos sources ajoutées, vous pouvez y lancer des recherches, parcourir des films et des séries, puis choisir un épisode et une source de lecture. Votre progression est enregistrée automatiquement.',
-  'help.apple.sources.step1': "Sur la page « Sources », appuyez sur « + Ajouter une source » ou sur le bouton « + » en haut à droite.",
+  'help.apple.sources.step1': "Dans « Réglages », ouvrez « Gestion des sources vidéo », puis appuyez sur « + Ajouter une source » ou sur le bouton « + » en haut à droite.",
   'help.apple.sources.step2': "Sur l’écran « Ajouter une source », saisissez le « Nom de la source » et l’« URL de l’API » (sources VOD ou CMS uniquement, par exemple https://cms-provide.mutse.top/api.php/provide/vod/).",
   'help.apple.sources.step3': "Pour terminer, appuyez sur « Ajouter » sur l’écran « Ajouter une source ».",
   'help.apple.sync.title': 'Synchronisation et lecture',

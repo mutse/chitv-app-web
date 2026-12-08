@@ -348,7 +348,7 @@ export const en: Record<string, string> = {
   'help.apple.download.content': 'Download the iOS and tvOS versions from the App Store. The download link for macOS hasn’t been published yet. Check the official website for updates.',
   'help.apple.sources.title': 'Add Sources',
   'help.apple.sources.content': 'ChiTV supports Apple CMS and VOD sources. Once you add a source, you can search it, browse movies and series, and choose an episode and playback source. Your watch progress is saved automatically.',
-  'help.apple.sources.step1': "On the “Sources” page, tap “+ Add Source” or the “+” button in the upper-right corner.",
+  'help.apple.sources.step1': "In “Settings”, open “Video Source Management” and tap “+ Add Source” or the “+” button in the upper-right corner.",
   'help.apple.sources.step2': "On the “Add Source” screen, enter the “Source Name” and “API URL”. Only VOD and CMS sources are supported, for example https://cms-provide.mutse.top/api.php/provide/vod/",
   'help.apple.sources.step3': "Tap “Add” on the “Add Source” screen.",
   'help.apple.sync.title': 'Sync & Playback',
