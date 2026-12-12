@@ -247,6 +247,11 @@ export const fr: Record<string, string> = {
   'meta.about.desc': 'À propos de ChiTV : une application de streaming vidéo multiplateforme basée sur SwiftUI et Flutter, pour les appareils Apple et Android, pour que chacun profite de contenus vidéo de qualité.',
   'meta.notfound.title': 'Page introuvable - ChiTV',
   'meta.notfound.desc': 'Désolé, la page que vous recherchez n’existe pas. Retournez à l’accueil ChiTV pour continuer à explorer.',
+  'regions.title': 'ChiTV dans {count} pays et régions',
+  'regions.source': 'Source : App Store Connect',
+  'regions.us': 'États-Unis',
+  'regions.tw': 'Taïwan',
+  'regions.hk': 'Hong Kong',
   // FAQ
   'faq.title': 'Questions fréquentes',
   'faq.q1': 'Quelles plateformes ChiTV prend-il en charge ?',

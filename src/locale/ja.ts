@@ -247,6 +247,11 @@ export const ja: Record<string, string> = {
   'meta.about.desc': 'ChiTV について：SwiftUI と Flutter で構築されたクロスプラットフォーム動画ストリーミングアプリで、Apple と Android デバイスに対応し、誰もが質の高い動画コンテンツを楽しめます。',
   'meta.notfound.title': 'ページが見つかりません - ChiTV',
   'meta.notfound.desc': '申し訳ありません。お探しのページは存在しません。ChiTV ホームに戻って引き続きご覧ください。',
+  'regions.title': '{count} の国と地域で使われている ChiTV',
+  'regions.source': 'データ提供元： App Store Connect',
+  'regions.us': 'アメリカ',
+  'regions.tw': '台湾',
+  'regions.hk': '香港',
   // FAQ
   'faq.title': 'よくある質問',
   'faq.q1': 'ChiTV はどのプラットフォームに対応していますか？',

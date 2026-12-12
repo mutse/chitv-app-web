@@ -247,6 +247,11 @@ export const nl: Record<string, string> = {
   'meta.about.desc': "Maak kennis met ChiTV, een streamingapp voor Apple en Android, gebouwd met SwiftUI en Flutter om video’s in hoge kwaliteit toegankelijk te maken.",
   'meta.notfound.title': "Pagina niet gevonden – ChiTV",
   'meta.notfound.desc': "Deze pagina bestaat niet. Ga terug naar de startpagina van ChiTV.",
+  'regions.title': 'ChiTV in {count} landen en regio’s',
+  'regions.source': 'Bron: App Store Connect',
+  'regions.us': 'Verenigde Staten',
+  'regions.tw': 'Taiwan',
+  'regions.hk': 'Hongkong',
   // FAQ
   'faq.title': "Veelgestelde vragen",
   'faq.q1': "Op welke platforms werkt ChiTV?",

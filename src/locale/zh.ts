@@ -247,6 +247,11 @@ export const zh: Record<string, string> = {
   'meta.about.desc': '了解 ChiTV：基于 SwiftUI 与 Flutter 构建的跨平台视频流媒体应用，覆盖 Apple 与 Android 设备，让每个人都能享受优质的视频内容。',
   'meta.notfound.title': '页面未找到 - ChiTV',
   'meta.notfound.desc': '抱歉，您访问的页面不存在。返回 ChiTV 首页继续探索。',
+  'regions.title': 'ChiTV 用户遍布2个国家和地区',
+  'regions.source': '数据来自 App Store Connect',
+  'regions.us': '美国',
+  'regions.tw': '台湾',
+  'regions.hk': '香港',
   // FAQ
   'faq.title': '常见问题',
   'faq.q1': 'ChiTV 支持哪些平台？',

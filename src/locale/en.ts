@@ -247,6 +247,11 @@ export const en: Record<string, string> = {
   'meta.about.desc': 'About ChiTV: a cross-platform video streaming app built with SwiftUI and Flutter for Apple and Android devices, bringing quality video to everyone.',
   'meta.notfound.title': 'Page Not Found - ChiTV',
   'meta.notfound.desc': 'Sorry, the page you are looking for does not exist. Head back to the ChiTV home page.',
+  'regions.title': 'ChiTV users in {count} countries and regions',
+  'regions.source': 'Source: App Store Connect',
+  'regions.us': 'United States',
+  'regions.tw': 'Taiwan',
+  'regions.hk': 'Hong Kong',
   // FAQ
   'faq.title': 'FAQ',
   'faq.q1': 'Which platforms does ChiTV support?',

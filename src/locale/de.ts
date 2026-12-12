@@ -247,6 +247,11 @@ export const de: Record<string, string> = {
   'meta.about.desc': "Lerne ChiTV kennen: eine mit SwiftUI und Flutter entwickelte Streaming-App für Apple und Android, mit der alle Videos in hoher Qualität ansehen können.",
   'meta.notfound.title': "Seite nicht gefunden – ChiTV",
   'meta.notfound.desc': "Diese Seite existiert nicht. Kehre zur ChiTV-Startseite zurück.",
+  'regions.title': 'ChiTV in {count} Ländern und Regionen',
+  'regions.source': 'Quelle: App Store Connect',
+  'regions.us': 'USA',
+  'regions.tw': 'Taiwan',
+  'regions.hk': 'Hongkong',
   // FAQ
   'faq.title': "Häufig gestellte Fragen",
   'faq.q1': "Auf welchen Plattformen läuft ChiTV?",
