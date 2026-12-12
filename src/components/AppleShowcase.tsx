@@ -33,7 +33,7 @@ export function AppleShowcase({ platform }: { platform: 'ios' | 'tvos' }) {
                 key={key}
                 id={`${platform}-showcase-${key}`}
                 aria-hidden={active !== index}
-                className={`grid w-full shrink-0 grid-cols-1 items-center gap-4 px-3 py-3 @min-[420px]:gap-6 ${isTv ? '@min-[420px]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]' : '@min-[420px]:grid-cols-2'}`}
+                className={`grid w-full shrink-0 grid-cols-1 items-center gap-4 py-3 ${isTv ? '' : '@min-[420px]:grid-cols-[auto_1fr] @min-[420px]:gap-6 @min-[420px]:px-3'}`}
               >
                 <div className="flex min-w-0 justify-center">
                   <img
@@ -41,12 +41,12 @@ export function AppleShowcase({ platform }: { platform: 'ios' | 'tvos' }) {
                     width={isTv ? 2520 : 1524}
                     height={isTv ? 1575 : 2792}
                     alt={t(labelKey(key))}
-                    className={`max-w-full rounded-2xl border border-black/5 object-contain shadow-lg ${isTv ? 'h-auto w-full' : 'h-[270px] w-auto @min-[420px]:h-[340px]'}`}
+                    className={`h-auto rounded-2xl border border-black/5 object-contain shadow-lg ${isTv ? 'w-full max-w-lg' : 'w-[clamp(185px,50cqw,228px)] @min-[420px]:w-[min(46cqw,228px)]'}`}
                     loading={active === index ? 'eager' : 'lazy'}
                     draggable={false}
                   />
                 </div>
-                <div className="text-center @min-[420px]:text-start">
+                <div className={isTv ? 'text-center' : 'text-center @min-[420px]:text-start'}>
                   <h2 className="mb-2 text-xl font-bold @min-[420px]:text-2xl">{t(`${copyKey}.title`)}</h2>
                   <p className="text-text-secondary leading-relaxed">{t(`${copyKey}.desc`)}</p>
                 </div>
