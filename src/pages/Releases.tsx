@@ -24,7 +24,7 @@ export function Releases() {
           <p className="text-text-secondary text-lg mb-12">{t(descriptionKey)}</p>
           {android ? (
             <div className="space-y-8">
-            <article className="rounded-2xl border border-black/10 bg-surface p-6 sm:p-8">
+            <article className="glass-card rounded-3xl p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <h2 className="text-2xl font-bold">v0.1.6</h2>
                 <time dateTime="2026-12-05" className="text-sm text-text-secondary">
@@ -40,7 +40,7 @@ export function Releases() {
                 {t('releases.source')}
               </a>
             </article>
-            <article className="rounded-2xl border border-black/10 bg-surface p-6 sm:p-8">
+            <article className="glass-card rounded-3xl p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <h2 className="text-2xl font-bold">v0.1.5</h2>
                 <time dateTime="2026-11-05" className="text-sm text-text-secondary">
@@ -54,7 +54,7 @@ export function Releases() {
                 {t('releases.source')}
               </a>
             </article>
-            <article className="rounded-2xl border border-black/10 bg-surface p-6 sm:p-8">
+            <article className="glass-card rounded-3xl p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <h2 className="text-2xl font-bold">v0.1.4</h2>
                 <time dateTime="2026-11-02" className="text-sm text-text-secondary">
@@ -68,7 +68,7 @@ export function Releases() {
                 {t('releases.source')}
               </a>
             </article>
-            <article className="rounded-2xl border border-black/10 bg-surface p-6 sm:p-8">
+            <article className="glass-card rounded-3xl p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <h2 className="text-2xl font-bold">v0.1.3</h2>
                 <time dateTime="2026-11-01" className="text-sm text-text-secondary">
@@ -84,7 +84,7 @@ export function Releases() {
             </div>
           ) : (
             <div className="space-y-8">
-            <article className="rounded-2xl border border-black/10 bg-surface p-6 sm:p-8">
+            <article className="glass-card rounded-3xl p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <h2 className="text-2xl font-bold">v1.1</h2>
                 <time dateTime="2026-11-28" className="text-sm text-text-secondary">
@@ -95,7 +95,7 @@ export function Releases() {
                 {[1, 2, 3, 4].map((item) => <li key={item}>{t(`releases.apple.1128.${item}`)}</li>)}
               </ul>
             </article>
-            <article className="rounded-2xl border border-black/10 bg-surface p-6 sm:p-8">
+            <article className="glass-card rounded-3xl p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <h2 className="text-2xl font-bold">v1.0</h2>
                 <time dateTime="2026-11-03" className="text-sm text-text-secondary">

@@ -35,7 +35,7 @@ export function AndroidGuide() {
               {guide.steps.map((step, index) => (
                 <li
                   key={index}
-                  className="flex gap-4 bg-surface border border-black/5 rounded-2xl px-6 py-5"
+                  className="flex gap-4 glass-card rounded-3xl px-6 py-5"
                 >
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-white font-semibold">
                     {index + 1}

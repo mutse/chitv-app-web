@@ -12,7 +12,7 @@ export function Terms() {
       <section className="pt-32 pb-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="gradient-text">{t('terms.title')}</span>
+            <span>{t('terms.title')}</span>
           </h1>
           <p className="text-text-secondary text-sm mb-2">{t('terms.updated')}</p>
           <p className="text-text-secondary text-lg mb-12 max-w-2xl">{t('terms.intro')}</p>

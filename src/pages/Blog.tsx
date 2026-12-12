@@ -34,7 +34,7 @@ export function Blog() {
             </>
           ) : (
           <div className="space-y-8">
-            <article className="rounded-2xl border border-black/10 bg-surface p-6 sm:p-8">
+            <article className="glass-card rounded-3xl p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <h2 className="text-2xl font-bold">{t('blog.article.cms.title')}</h2>
                 <time dateTime="2026-11-16" className="text-sm text-text-secondary">

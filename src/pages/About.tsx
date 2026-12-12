@@ -22,7 +22,7 @@ export function About() {
       <section className="pt-32 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="gradient-text">{t('about.title')}</span>
+            <span>{t('about.title')}</span>
           </h1>
           <p className="text-text-secondary text-lg max-w-2xl mx-auto">{t('about.subtitle')}</p>
         </div>
@@ -97,7 +97,7 @@ export function About() {
             </a>
           </div>
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6">
-            <div id="telegram" className="inline-flex flex-col items-center gap-3 bg-surface border border-black/10 rounded-2xl px-8 py-6 scroll-mt-24">
+            <div id="telegram" className="inline-flex flex-col items-center gap-3 glass-card rounded-3xl px-8 py-6 scroll-mt-24">
               <img
                 src="/telegram-qr.png"
                 alt="ChiTV Telegram"
@@ -118,7 +118,7 @@ export function About() {
               </p>
               <p className="text-text-secondary text-sm">{t('about.contact.telegram.desc')}</p>
             </div>
-            <div id="wechat" className="inline-flex flex-col items-center gap-3 bg-surface border border-black/10 rounded-2xl px-8 py-6 scroll-mt-24">
+            <div id="wechat" className="inline-flex flex-col items-center gap-3 glass-card rounded-3xl px-8 py-6 scroll-mt-24">
               <img
                 src="/wechat-qr.png"
                 alt="ChiTV 微信群"

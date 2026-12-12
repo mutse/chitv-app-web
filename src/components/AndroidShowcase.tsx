@@ -33,7 +33,7 @@ export function AndroidShowcase() {
                   <img
                     src={`/screenshots/android-${key}.jpg`}
                     alt={t(`android.showcase.${key}.title`)}
-                    className="max-h-full max-w-full w-auto object-contain rounded-2xl border border-black/5 shadow-lg"
+                    className="max-h-full max-w-full w-auto object-contain rounded-2xl glass-frame"
                     draggable={false}
                   />
                 </div>
