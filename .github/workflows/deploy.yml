@@ -5,28 +5,78 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: '17 16 * * *'
   workflow_dispatch:
+    inputs:
+      report_days:
+        description: 'Days of Apple daily reports to sync (1–365)'
+        default: '7'
+        type: string
+
+permissions:
+  contents: read
 
 jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.save.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync-regions.mjs
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          ASC_VENDOR_NUMBER: ${{ secrets.ASC_VENDOR_NUMBER }}
+          REPORT_DAYS: ${{ inputs.report_days || '7' }}
+      - id: save
+        run: |
+          if ! git diff --quiet -- src/data/regions.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add src/data/regions.json
+            git commit -m 'Sync ChiTV App Store regions'
+            git push origin HEAD:main
+            echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: sync
+    if: >-
+      always() && !cancelled() &&
+      (needs.sync.result == 'skipped' || needs.sync.outputs.revision != '' ||
+      (needs.sync.result == 'success' && github.event_name == 'workflow_dispatch'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.sync.outputs.revision || github.sha }}
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
+      - run: node --test scripts/sync-regions.test.mjs
       - run: npm ci
       - run: npm run build
 
       - name: Deploy to Cloudflare Pages
         # Fork PR 需要在仓库 Settings > Secrets 中配置：
         # CLOUDFLARE_API_TOKEN（Pages 写权限）、CLOUDFLARE_ACCOUNT_ID
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=chitv-app-web
+          command: pages deploy dist --project-name=chitv-app-web --branch=main

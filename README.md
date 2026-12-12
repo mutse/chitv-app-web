@@ -66,3 +66,20 @@ public/
   _redirects    Cloudflare Pages SPA fallback（/* -> /index.html 200）
   robots.txt / sitemap.xml / og-image.png
 ```
+
+## 首页地区同步
+
+在 [App Store Connect](https://appstoreconnect.apple.com/access/integrations/api) 创建具有 Sales and Reports 权限的团队 API 密钥。在 [GitHub Actions Secrets](https://github.com/mutse/chitv-app-web/settings/secrets/actions) 配置以下仓库密钥。
+
+| Secret | 内容 |
+| --- | --- |
+| `ASC_KEY_ID` | 团队 API 密钥的 Key ID |
+| `ASC_ISSUER_ID` | 团队的 Issuer ID |
+| `ASC_PRIVATE_KEY` | 完整的 .p8 文本，含首尾行，保留换行 |
+| `ASC_VENDOR_NUMBER` | Payments and Financial Reports 中的 Vendor Number |
+
+不要把私钥提交到仓库或写入 VITE_ 变量。工作流仅在 main 的定时或手动同步步骤中读取密钥。确保仓库允许该工作流通过 GITHUB_TOKEN 写入 main，并已配置上面的 Cloudflare Secrets。
+
+首次在 Actions 的 Build & Deploy to Cloudflare Pages 中选择 main 手动运行，可按需设置 report_days 为 1–365 天进行回补。定时任务每天北京时间 00:17 回查前 7 个 UTC 日期，跳过尚未发布的日报。发现新地区后提交 `src/data/regions.json` 并部署。手动运行成功后即使没有变化也会部署。若同步中断超过一周，手动扩大回查窗口。全部日报不可用或请求失败时保留原数据并报告失败。
+
+统计从已确认的 US、TW、HK 开始累计，按 [Apple 销售汇总日报](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-salesreports) 中 ChiTV 正数首次下载的商店地区去重。地区代表 App Store 店面，不能用于判断用户实时位置或活跃人数。仅保存地区代码，不保存原始报表。地图坐标基于 [Google DSPL 国家和地区坐标](https://github.com/google/dspl/blob/master/samples/google/canonical/countries.csv)，补充了部分地区。离线测试运行 `node --test scripts/sync-regions.test.mjs`。
