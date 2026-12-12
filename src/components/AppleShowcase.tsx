@@ -40,7 +40,7 @@ export function AppleShowcase({ platform }: { platform: 'ios' | 'tvos' }) {
                     src={`/screenshots/${slide[platform]}`}
                     width={isTv ? 2520 : 1524}
                     height={isTv ? 1575 : 2792}
-                    alt={t(labelKey(key))}
+                    alt={t(`${copyKey}.title`)}
                     className={`h-auto rounded-2xl border border-black/5 object-contain shadow-lg ${isTv ? 'w-full max-w-lg' : 'w-[clamp(185px,50cqw,228px)] @min-[420px]:w-[min(46cqw,228px)]'}`}
                     loading={active === index ? 'eager' : 'lazy'}
                     draggable={false}
