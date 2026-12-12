@@ -53,9 +53,9 @@ export function AndroidShowcase() {
               aria-pressed={active === index}
               aria-controls={`android-showcase-${key}`}
               onClick={() => setActive(index)}
-              className="group flex min-w-0 flex-col items-center gap-2 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary cursor-pointer"
+              className="flex min-w-0 flex-col items-center gap-2 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary cursor-pointer"
             >
-              <span className={`flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border transition-colors ${active === index ? 'bg-primary border-primary text-white shadow-md' : 'bg-surface border-black/10 text-text-secondary group-hover:bg-primary/10 group-hover:text-primary'}`}>
+              <span className={`glass-control glass-pill grid size-12 place-items-center ${active === index ? 'glass-tinted' : 'text-primary'}`}>
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className={`text-xs sm:text-sm ${active === index ? 'text-primary font-semibold' : 'text-text-secondary'}`}>

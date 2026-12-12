@@ -5,7 +5,7 @@ import { useTranslation } from '../i18n/useTranslation'
 import { LanguageSwitcher } from './LanguageSwitcher'
 
 interface MobileNavProps {
-  navLinks: { to: string; label: string }[]
+  navLinks: { to: string; label: string; active: boolean }[]
 }
 
 export function MobileNav({ navLinks }: MobileNavProps) {
@@ -25,7 +25,7 @@ export function MobileNav({ navLinks }: MobileNavProps) {
     <div className="md:hidden">
       <button
         onClick={() => setOpen(!open)}
-        className="p-2 text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
+        className="glass-control glass-pill grid size-10 place-items-center text-primary"
         aria-label={t('a11y.toggleMenu')}
         aria-expanded={open}
       >
@@ -33,14 +33,15 @@ export function MobileNav({ navLinks }: MobileNavProps) {
       </button>
 
       {open && (
-        <div className="absolute top-16 left-0 right-0 glass border-b border-black/10 shadow-sm">
+        <div className="glass-menu absolute inset-x-0 top-full mt-2">
           <div className="px-4 py-4 space-y-3">
             {navLinks.map((link) => (
               <Link
                 key={link.to}
                 to={link.to}
                 onClick={() => setOpen(false)}
-                className="block text-sm font-medium text-text-secondary hover:text-primary transition-colors duration-300 py-2"
+                aria-current={link.active ? 'page' : undefined}
+                className="glass-nav-link block"
               >
                 {link.label}
               </Link>

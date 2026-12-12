@@ -8,8 +8,8 @@ interface FeatureCardProps {
 
 export function FeatureCard({ icon: Icon, title, description }: FeatureCardProps) {
   return (
-    <div className="bg-surface rounded-xl p-6 border border-black/5 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1 group">
-      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 transition-colors duration-300 group-hover:bg-primary/20">
+    <div className="glass-card rounded-3xl p-6">
+      <div className="glass-pill mb-4 grid size-12 place-items-center">
         <Icon className="w-6 h-6 text-primary" />
       </div>
       <h3 className="text-lg font-semibold mb-2">{title}</h3>

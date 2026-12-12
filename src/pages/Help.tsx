@@ -40,7 +40,7 @@ export function Help() {
 
   // 下载按钮：与首页 Hero 同款（圆角胶囊主按钮 + 平台图标 + 下载图标）
   const downloadButtonClassName =
-    'inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-medium px-7 py-[13px] rounded-full min-w-[158px] transition-all duration-300 hover:-translate-y-px'
+    'glass-control glass-pill glass-tinted inline-flex min-h-12 min-w-[158px] items-center justify-center gap-2 px-6 text-sm font-semibold'
 
   return (
     <>

@@ -31,7 +31,7 @@ export function LanguageSwitcher() {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={t('a11y.switchLanguage')}
-        className="flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary transition-colors duration-300 cursor-pointer"
+        className="glass-nav-link flex items-center gap-1.5"
       >
         <Globe className="w-4 h-4" />
         <span>{t(`lang.${locale}`)}</span>
@@ -43,7 +43,7 @@ export function LanguageSwitcher() {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full mt-2 min-w-36 bg-surface border border-black/10 rounded-lg shadow-lg py-1 z-50"
+          className="glass-menu absolute bottom-full left-0 z-50 mb-2 min-w-36 p-1.5 md:inset-auto md:right-0 md:top-full md:mt-2 md:mb-0"
         >
           {locales.map((item) => {
             const active = item === locale
@@ -56,7 +56,7 @@ export function LanguageSwitcher() {
                   setLocale(item)
                   setOpen(false)
                 }}
-                className={`w-full flex items-center justify-between gap-2 px-4 py-2 text-sm transition-colors duration-200 cursor-pointer ${
+                className={`w-full flex items-center justify-between gap-2 rounded-xl px-4 py-2 text-sm transition-colors duration-200 cursor-pointer ${
                   active
                     ? 'text-primary font-medium'
                     : 'text-text-secondary hover:text-text-primary hover:bg-black/5'

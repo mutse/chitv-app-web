@@ -18,22 +18,22 @@ export function FaqSection() {
             return (
               <div
                 key={n}
-                className="bg-surface rounded-xl border border-black/5 overflow-hidden"
+                className="glass-card rounded-2xl"
               >
                 <button
                   onClick={() => setOpen(isOpen ? null : n)}
                   aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between gap-4 px-6 py-4 text-left cursor-pointer"
+                  className="w-full flex items-center justify-between gap-4 rounded-2xl px-6 py-4 text-left cursor-pointer"
                 >
                   <span className="font-semibold">{t(`faq.q${n}`)}</span>
                   <ChevronDown
-                    className={`w-5 h-5 shrink-0 text-text-secondary transition-transform duration-300 ${
+                    className={`w-5 h-5 shrink-0 text-text-secondary transition-transform duration-300 motion-reduce:transition-none ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
                 <div
-                  className={`grid transition-all duration-300 ${
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none ${
                     isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                   }`}
                 >

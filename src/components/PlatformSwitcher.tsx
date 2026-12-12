@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 
-// 平台切换下拉：仿 mole.fit logo 旁的平台选择器。
-// logo 右侧一个无底色/无边框的独立按钮，显示当前平台；展开后两项纯文字，当前项高亮。
 const platforms = [
   { to: '/', label: 'Apple' },
   { to: '/android', label: 'Android' },
@@ -51,7 +49,7 @@ export function PlatformSwitcher() {
         aria-expanded={open}
         aria-label={`选择平台：${current}`}
         onClick={() => setOpen(true)}
-        className="flex items-center gap-0.5 px-2 py-1 text-sm font-medium text-text-secondary transition-colors duration-300 hover:text-primary"
+        className="glass-nav-link flex items-center gap-0.5"
       >
         {current}
         <ChevronDown
@@ -67,7 +65,7 @@ export function PlatformSwitcher() {
         <div className="absolute left-0 top-full w-36 pt-2">
           <div
             role="menu"
-            className="rounded-xl border border-black/5 bg-surface p-1.5 shadow-lg"
+            className="glass-menu p-1.5"
           >
             {platforms.map((platform) => {
               const isCurrent = platform.label === current

@@ -60,7 +60,7 @@ export function About() {
             {techStack.map((tech) => (
               <div
                 key={tech.name}
-                className="bg-surface rounded-xl p-6 border border-black/5 text-center transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1"
+                className="glass-card rounded-3xl p-6 text-center"
               >
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-4">
                   <tech.icon className="w-6 h-6 text-primary" />
@@ -83,14 +83,14 @@ export function About() {
               href={PROJECT_GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-surface hover:bg-surface/80 border border-black/10 text-text-primary font-semibold px-6 py-3 rounded-lg transition-all duration-300"
+              className="glass-control glass-pill inline-flex min-h-12 items-center justify-center gap-2 px-6 text-sm font-semibold"
             >
               <Github className="w-5 h-5" />
               GitHub
             </a>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300"
+              className="glass-control glass-pill glass-tinted inline-flex min-h-12 items-center justify-center gap-2 px-6 text-sm font-semibold"
             >
               <Mail className="w-5 h-5" />
               {t('about.contact.title')}

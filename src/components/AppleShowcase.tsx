@@ -63,9 +63,9 @@ export function AppleShowcase({ platform }: { platform: 'ios' | 'tvos' }) {
             onClick={() => setActive(index)}
             aria-pressed={active === index}
             aria-controls={`${platform}-showcase-${key}`}
-            className="group flex min-w-0 cursor-pointer flex-col items-center gap-1 rounded-xl focus-visible:outline-2 focus-visible:outline-primary"
+            className="flex min-w-0 cursor-pointer flex-col items-center gap-1 rounded-xl focus-visible:outline-2 focus-visible:outline-primary"
           >
-            <span className={`flex size-11 items-center justify-center rounded-full border transition-colors ${active === index ? 'bg-primary border-primary text-white shadow-md' : 'bg-surface border-black/10 text-text-secondary group-hover:bg-primary/10 group-hover:text-primary'}`}>
+            <span className={`glass-control glass-pill grid size-11 place-items-center ${active === index ? 'glass-tinted' : 'text-primary'}`}>
               <Icon className="size-5" aria-hidden="true" />
             </span>
             <span className={`max-w-full break-words text-center text-xs ${active === index ? 'text-primary font-semibold' : 'text-text-secondary'}`}>

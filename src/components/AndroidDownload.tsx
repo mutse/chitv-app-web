@@ -45,7 +45,7 @@ export function AndroidDownload() {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
-        className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-medium px-7 py-[13px] rounded-full min-w-[158px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        className="glass-control glass-pill glass-tinted inline-flex min-h-12 min-w-[158px] items-center justify-center gap-2 px-6 text-sm font-semibold"
       >
         <Download className="w-4 h-4" aria-hidden="true" />
         {t('android.cta.button')}
@@ -54,7 +54,7 @@ export function AndroidDownload() {
       <div
         id={panelId}
         hidden={!open}
-        className="absolute left-1/2 top-full z-20 mt-2 w-max min-w-full max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-2xl border border-black/10 bg-bg p-2 shadow-xl"
+        className="glass-menu absolute left-1/2 top-full z-20 mt-2 w-max min-w-full max-w-[calc(100vw-2rem)] -translate-x-1/2 p-2"
       >
         {options.map(({ label, href, icon: Icon }) => (
           <a

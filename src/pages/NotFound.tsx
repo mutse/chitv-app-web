@@ -15,7 +15,7 @@ export function NotFound() {
         <p className="text-text-secondary text-lg mb-8">{t('notfound.desc')}</p>
         <Link
           to="/"
-          className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300"
+          className="glass-control glass-pill glass-tinted inline-flex min-h-12 items-center justify-center gap-2 px-6 text-sm font-semibold"
         >
           <Home className="w-5 h-5" />
           {t('notfound.back')}

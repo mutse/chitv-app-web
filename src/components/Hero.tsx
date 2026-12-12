@@ -17,7 +17,7 @@ export function Hero() {
   ]
 
   return (
-    <section className="min-h-screen flex items-center pt-16">
+    <section className="min-h-screen flex items-center pt-24 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="text-center md:text-left">
@@ -40,7 +40,7 @@ export function Hero() {
                   href={platform.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-medium px-7 py-[13px] rounded-full min-w-[158px] transition-all duration-300 hover:-translate-y-px"
+                  className="glass-control glass-pill glass-tinted inline-flex min-h-12 min-w-[158px] items-center justify-center gap-2 px-6 text-sm font-semibold"
                 >
                   <platform.icon className="w-5 h-5" />
                   <Download className="w-4 h-4" />

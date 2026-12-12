@@ -30,16 +30,16 @@ export function ScreenshotCarousel() {
       }}
     >
       <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-accent/20 rounded-3xl blur-2xl pointer-events-none" />
-      <div className="relative mb-5 flex items-center justify-center gap-5">
+      <div className="relative mb-5 flex items-center justify-center gap-3">
         <button
           type="button"
           onClick={() => move(-1)}
           aria-label={t('hero.previousScreenshot')}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/80 text-text-primary hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary"
+          className="glass-control glass-pill grid size-12 place-items-center text-primary"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
-        <div className="flex gap-2">
+        <div className="glass-segments" data-active={active}>
           {platforms.map(({ id, label }, index) => (
             <button
               key={id}
@@ -47,9 +47,8 @@ export function ScreenshotCarousel() {
               onClick={() => setActive(index)}
               aria-pressed={active === index}
               aria-label={`${t('hero.screenshots')} · ${label}`}
-              className={`flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium transition-colors ${active === index ? 'bg-primary/10 text-text-primary' : 'text-text-secondary hover:bg-black/5'}`}
+              className={`min-h-10 cursor-pointer rounded-full px-4 text-sm font-medium ${active === index ? 'text-primary' : 'text-text-secondary hover:text-primary'}`}
             >
-              <span aria-hidden="true" className={`h-2 w-2 rounded-full ${active === index ? 'bg-primary' : 'bg-black/20'}`} />
               {label}
             </button>
           ))}
@@ -58,7 +57,7 @@ export function ScreenshotCarousel() {
           type="button"
           onClick={() => move(1)}
           aria-label={t('hero.nextScreenshot')}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/80 text-text-primary hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary"
+          className="glass-control glass-pill grid size-12 place-items-center text-primary"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
