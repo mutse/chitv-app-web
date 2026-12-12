@@ -31,7 +31,7 @@ export function Features() {
       <section className="pt-32 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl sm:text-5xl font-bold mb-4">
-            <span className="gradient-text">{t('features.page.title')}</span>
+            <span>{t('features.page.title')}</span>
           </h1>
           <p className="text-text-secondary text-lg max-w-2xl mx-auto">{t('features.page.subtitle')}</p>
         </div>
@@ -50,7 +50,7 @@ export function Features() {
               >
                 {/* Visual */}
                 <div className="flex-1 w-full">
-                  <div className="bg-surface rounded-2xl p-8 border border-black/5 aspect-video flex items-center justify-center">
+                  <div className="glass-card rounded-3xl p-8 aspect-video flex items-center justify-center">
                     <feature.icon className="w-20 h-20 text-primary/30" />
                   </div>
                 </div>

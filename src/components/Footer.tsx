@@ -9,7 +9,7 @@ export function Footer() {
   const location = useLocation()
 
   return (
-    <footer className="bg-secondary border-t border-black/5">
+    <footer className="glass-footer">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="lg:max-w-sm">
@@ -59,7 +59,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-black/5 text-center">
+        <div className="mt-8 pt-8 border-t border-white/50 text-center">
           <p className="text-text-secondary text-sm">{t('footer.copyright')}</p>
         </div>
       </div>

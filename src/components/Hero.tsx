@@ -28,7 +28,7 @@ export function Hero() {
                   : 'text-4xl sm:text-5xl lg:text-[4.5rem]'
               }`}
             >
-              <span className="gradient-text">{t('hero.title')}</span>
+              <span>{t('hero.title')}</span>
             </h1>
             <p className="text-lg text-text-secondary mb-8 max-w-lg mx-auto md:mx-0">
               {t('hero.subtitle')}
