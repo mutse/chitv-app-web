@@ -86,6 +86,17 @@ export function Releases() {
             <div className="space-y-8">
             <article className="glass-card rounded-3xl p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <h2 className="text-2xl font-bold">v1.2</h2>
+                <time dateTime="2026-12-15" className="text-sm text-text-secondary">
+                  {new Intl.DateTimeFormat(localeTags[locale], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-12-15T00:00:00Z'))}
+                </time>
+              </div>
+              <ul className="list-disc pl-5 space-y-3 text-text-secondary leading-relaxed">
+                {[1, 2, 3, 4, 5, 6].map((item) => <li key={item}>{t(`releases.apple.1215.${item}`)}</li>)}
+              </ul>
+            </article>
+            <article className="glass-card rounded-3xl p-6 sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <h2 className="text-2xl font-bold">v1.1</h2>
                 <time dateTime="2026-11-28" className="text-sm text-text-secondary">
                   {new Intl.DateTimeFormat(localeTags[locale], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-11-28T00:00:00Z'))}
