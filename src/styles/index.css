@@ -9,7 +9,9 @@
   --color-surface: #FAF9F5;
   --color-ink: #1C2B36;
   --color-text-primary: #35322E;
-  --color-text-secondary: #6E6A61;
+  /* 次级文字加深一档：旧值 #6E6A61 在环境光场最浓处仅 3.3:1、玻璃卡最透角 3.59:1，
+     低于小字 4.5:1；#59554D 最差处 4.54:1、玻璃卡角 4.94:1，色相不变 */
+  --color-text-secondary: #59554D;
   --color-error: #E74C3C;
   --font-sans: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
 }
@@ -256,6 +258,45 @@ h1, h2, h3 {
     scale: none;
     transform: none;
     transition: none;
+  }
+}
+
+/* 降低透明度 / 提高对比度：玻璃改近不透明、关模糊，环境光场与噪点一并收起，
+   保证小号次级文字在任何位置都过 4.5:1（Apple HIG Materials / Accessibility） */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body::before {
+    background: var(--color-bg);
+  }
+
+  body::after {
+    display: none;
+  }
+
+  .glass-card,
+  .glass-nav-surface,
+  .glass-menu,
+  .glass-pill,
+  .glass-footer {
+    background: rgb(250 249 245 / 0.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass-card,
+  .glass-menu,
+  .glass-pill {
+    border-color: rgb(20 74 116 / 0.28);
+  }
+
+  .glass-segments {
+    background: rgb(232 230 220 / 0.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass-tinted {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 

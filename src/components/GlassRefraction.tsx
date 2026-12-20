@@ -44,6 +44,16 @@ export function GlassRefraction() {
     const element = surface.current
     // SVG backdrop displacement needs Chromium's compositor. Other engines use the CSS blur.
     if (!element || !/(?:Chrome|Chromium)\//.test(navigator.userAgent) || !window.ResizeObserver) return
+    // Inline backdrop-filter would override the reduced-transparency / increased-contrast
+    // fallback in index.css, so skip the refraction entirely in those modes.
+    const reducedTransparency = window.matchMedia(
+      '(prefers-reduced-transparency: reduce), (prefers-contrast: more)',
+    )
+    if (reducedTransparency.matches) return
+    const onPreferenceChange = () => {
+      if (reducedTransparency.matches) setMap(null)
+    }
+    reducedTransparency.addEventListener('change', onPreferenceChange)
 
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect
@@ -52,14 +62,19 @@ export function GlassRefraction() {
       }
     })
     observer.observe(element)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      reducedTransparency.removeEventListener('change', onPreferenceChange)
+    }
   }, [])
 
   return (
     <div
       ref={surface}
       className="glass-nav-surface"
-      style={map ? { backdropFilter: `url("#${id}") blur(2px) saturate(1.35)` } : undefined}
+      // Keep a real blur under the displacement: the map only bends the rim, so a
+      // near-zero blur would leave scrolling text sharp behind the nav labels.
+      style={map ? { backdropFilter: `url("#${id}") blur(14px) saturate(1.5)` } : undefined}
       aria-hidden="true"
     >
       {map && (
