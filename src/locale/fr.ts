@@ -38,7 +38,7 @@ export const fr: Record<string, string> = {
   'releases.title.apple': 'Journal des versions Apple - ChiTV',
   'releases.title.android': 'Journal des versions Android - ChiTV',
   'releases.description': 'Consultez les notes de version pour Apple et Android.',
-  'releases.description.apple': 'Notes de version ChiTV pour Apple : nouveautés, améliorations et corrections de chaque version iOS et tvOS.',
+  'releases.description.apple': 'Notes de version ChiTV pour Apple : nouveautés, améliorations et corrections de chaque version macOS, iOS et tvOS.',
   'releases.description.android': 'Notes de version ChiTV pour Android : nouveautés, améliorations et corrections de chaque version.',
   'releases.empty': 'Les notes de version de cette plateforme n’ont pas encore été ajoutées.',
   'releases.source': 'Voir les notes de version originales',

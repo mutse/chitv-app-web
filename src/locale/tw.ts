@@ -38,7 +38,7 @@ export const tw: Record<string, string> = {
   'releases.title.apple': 'Apple 發布日誌 - ChiTV',
   'releases.title.android': 'Android 發布日誌 - ChiTV',
   'releases.description': '查看 Apple 與 Android 版本的更新記錄。',
-  'releases.description.apple': 'ChiTV Apple 版發布日誌：iOS 與 tvOS 每個版本的更新內容、功能改進與問題修復記錄。',
+  'releases.description.apple': 'ChiTV Apple 版發布日誌：macOS、iOS 與 tvOS 每個版本的更新內容、功能改進與問題修復記錄。',
   'releases.description.android': 'ChiTV Android 版發布日誌：每個版本的更新內容、功能改進與問題修復記錄。',
   'releases.empty': '此平台的發佈日誌尚未收錄。',
   'releases.source': '查看原始發佈日誌',
