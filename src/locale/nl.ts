@@ -38,7 +38,7 @@ export const nl: Record<string, string> = {
   'releases.title.apple': "Versienotities voor Apple – ChiTV",
   'releases.title.android': "Versienotities voor Android – ChiTV",
   'releases.description': "Bekijk wat er nieuw is in de versies voor Apple en Android.",
-  'releases.description.apple': "ChiTV-releasenotes voor Apple: vernieuwingen, verbeteringen en fixes in elke iOS- en tvOS-versie.",
+  'releases.description.apple': "ChiTV-releasenotes voor Apple: vernieuwingen, verbeteringen en fixes in elke macOS-, iOS- en tvOS-versie.",
   'releases.description.android': "ChiTV-releasenotes voor Android: vernieuwingen, verbeteringen en fixes in elke versie.",
   'releases.empty': "Er zijn nog geen versienotities voor dit platform.",
   'releases.source': "Originele versienotities bekijken",

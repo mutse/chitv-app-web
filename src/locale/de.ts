@@ -38,7 +38,7 @@ export const de: Record<string, string> = {
   'releases.title.apple': "Versionshinweise für Apple – ChiTV",
   'releases.title.android': "Versionshinweise für Android – ChiTV",
   'releases.description': "Hier findest du die Neuerungen für Apple und Android.",
-  'releases.description.apple': "ChiTV Versionshinweise für Apple: Neuerungen, Verbesserungen und Korrekturen jeder iOS- und tvOS-Version.",
+  'releases.description.apple': "ChiTV Versionshinweise für Apple: Neuerungen, Verbesserungen und Korrekturen jeder macOS-, iOS- und tvOS-Version.",
   'releases.description.android': "ChiTV Versionshinweise für Android: Neuerungen, Verbesserungen und Korrekturen jeder Version.",
   'releases.empty': "Für diese Plattform sind noch keine Versionshinweise vorhanden.",
   'releases.source': "Originale Versionshinweise ansehen",

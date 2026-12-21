@@ -38,7 +38,7 @@ export const ja: Record<string, string> = {
   'releases.title.apple': 'Apple 更新履歴 - ChiTV',
   'releases.title.android': 'Android 更新履歴 - ChiTV',
   'releases.description': 'Apple 版と Android 版の更新記録をご覧ください。',
-  'releases.description.apple': 'ChiTV Apple 版リリースノート：iOS と tvOS の各バージョンの新機能、改善点、修正内容をご覧ください。',
+  'releases.description.apple': 'ChiTV Apple 版リリースノート：macOS、iOS、tvOS の各バージョンの新機能、改善点、修正内容をご覧ください。',
   'releases.description.android': 'ChiTV Android 版リリースノート：各バージョンの新機能、改善点、修正内容をご覧ください。',
   'releases.empty': 'このプラットフォームの更新履歴はまだ収録されていません。',
   'releases.source': '元の更新履歴を見る',

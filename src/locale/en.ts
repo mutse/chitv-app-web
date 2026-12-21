@@ -38,7 +38,7 @@ export const en: Record<string, string> = {
   'releases.title.apple': 'Apple Release Notes - ChiTV',
   'releases.title.android': 'Android Release Notes - ChiTV',
   'releases.description': 'Explore updates for the Apple and Android versions.',
-  'releases.description.apple': 'ChiTV release notes for Apple platforms: what is new, improved, and fixed in every iOS and tvOS version.',
+  'releases.description.apple': 'ChiTV release notes for Apple platforms: what is new, improved, and fixed in every macOS, iOS and tvOS version.',
   'releases.description.android': 'ChiTV release notes for Android: what is new, improved, and fixed in every version.',
   'releases.empty': 'Release notes for this platform have not been added yet.',
   'releases.source': 'View original release notes',

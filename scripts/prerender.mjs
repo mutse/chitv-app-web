@@ -83,10 +83,16 @@ for (const [url, { file, titleKey, descKey, noindex }] of Object.entries(routes)
     `$1${pageUrl}$2`
   )
   if (url === '/android' || url.startsWith('/android/')) {
-    html = html.replace(
-      /("description":\s*")[^"]*(",\s*\n\s*"inLanguage")/,
-      `$1${ANDROID_JSONLD_DESC}$2`
-    )
+    html = html
+      .replace(
+        /("description":\s*")[^"]*(",\s*\n\s*"inLanguage")/,
+        `$1${ANDROID_JSONLD_DESC}$2`
+      )
+      .replace(
+        /("(?:downloadUrl|installUrl)":\s*")[^"]*(")/g,
+        '$1https://downloads.chitv.fit/chitv-app-release.apk$2'
+      )
+      .replace(/("softwareVersion":\s*")[^"]*(")/, '$10.1.6$2')
   }
   if (noindex) {
     html = html.replace('</head>', '  <meta name="robots" content="noindex" />\n</head>')
@@ -115,6 +121,85 @@ for (const [url, { file, titleKey, descKey, noindex }] of Object.entries(routes)
   writeFileSync(outPath, html)
   console.log(`prerendered ${url} -> ${file} (${(appHtml.length / 1024).toFixed(1)}KB HTML)`)
 }
+
+// sitemap.xml：构建时生成，lastmod 取构建日期，避免手动维护过期
+// （/android/blog 为空态页，不进 sitemap；404 为 noindex）
+const buildDate = new Date().toISOString().slice(0, 10)
+const sitemapMeta = {
+  '/': ['weekly', '1.0'],
+  '/features': ['monthly', '0.8'],
+  '/android': ['monthly', '0.8'],
+  '/about': ['monthly', '0.8'],
+  '/help': ['monthly', '0.8'],
+  '/android/help': ['monthly', '0.8'],
+  '/blog': ['monthly', '0.8'],
+}
+const sitemapUrls = Object.entries(routes)
+  .filter(([url, r]) => !r.noindex && url !== '/android/blog')
+  .map(([url]) => {
+    const loc = SITE + (url === '/' ? '/' : `${url}/`)
+    const meta = sitemapMeta[url]
+    const extra = meta
+      ? `\n    <changefreq>${meta[0]}</changefreq>\n    <priority>${meta[1]}</priority>`
+      : ''
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${buildDate}</lastmod>${extra}\n  </url>`
+  })
+  .join('\n')
+writeFileSync(
+  join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`
+)
+console.log(`sitemap.xml generated (lastmod ${buildDate})`)
+
+// llms-full.txt：llms.txt 全文 + FAQ / 发布日志 / 博客文章全文，构建时从 zh locale 生成
+const need = (key) => {
+  const v = zhDict[key]
+  if (!v) throw new Error(`zh.ts 缺少 ${key}`)
+  return v
+}
+const releaseSection = (title, versions) =>
+  `### ${title}\n\n` +
+  versions
+    .map(([ver, date, prefix, count]) =>
+      `#### ${ver}（${date}）\n\n` +
+      Array.from({ length: count }, (_, i) => `- ${need(`${prefix}.${i + 1}`)}`).join('\n')
+    )
+    .join('\n\n')
+const blogKeys = [
+  'intro1', 'intro2', 'h1', 'p1', 'h2', 'p2', 'p3', 'h3', 'h4',
+  'step1', 'step2', 'step3', 'note1', 'note2', 'tutorial', 'disclaimer',
+]
+const llmsFull = [
+  readFileSync(join(root, 'public/llms.txt'), 'utf8').trimEnd(),
+  '',
+  '## 全文附录（构建时自动生成）',
+  '',
+  '### 常见问题全文',
+  '',
+  [1, 2, 3, 4, 5, 6]
+    .map((n) => `#### ${need(`faq.q${n}`)}\n\n${need(`faq.a${n}`)}`)
+    .join('\n\n'),
+  '',
+  releaseSection('Apple 版发布日志全文', [
+    ['v1.2', '2026-12-15', 'releases.apple.1215', 6],
+    ['v1.1', '2026-11-28', 'releases.apple.1128', 4],
+    ['v1.0', '2026-11-03', 'releases.apple.1103', 6],
+  ]),
+  '',
+  releaseSection('Android 版发布日志全文', [
+    ['v0.1.6', '2026-12-05', 'releases.android.016', 13],
+    ['v0.1.5', '2026-11-05', 'releases.android.015', 4],
+    ['v0.1.4', '2026-11-02', 'releases.android.014', 4],
+    ['v0.1.3', '2026-11-01', 'releases.android.013', 30],
+  ]),
+  '',
+  `### 博客文章全文：${need('blog.article.cms.title')}`,
+  '',
+  blogKeys.map((k) => need(`blog.article.cms.${k}`)).join('\n\n'),
+  '',
+].join('\n')
+writeFileSync(join(dist, 'llms-full.txt'), llmsFull)
+console.log(`llms-full.txt generated (${llmsFull.length} chars)`)
 
 rmSync(join(root, 'dist-ssr'), { recursive: true, force: true })
 console.log('done')

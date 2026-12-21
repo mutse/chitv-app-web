@@ -38,7 +38,7 @@ export const zh: Record<string, string> = {
   'releases.title.apple': 'Apple 发布日志 - ChiTV',
   'releases.title.android': 'Android 发布日志 - ChiTV',
   'releases.description': '查看 Apple 与 Android 版本的更新记录。',
-  'releases.description.apple': 'ChiTV Apple 版发布日志：iOS 与 tvOS 每个版本的更新内容、功能改进与问题修复记录。',
+  'releases.description.apple': 'ChiTV Apple 版发布日志：macOS、iOS 与 tvOS 每个版本的更新内容、功能改进与问题修复记录。',
   'releases.description.android': 'ChiTV Android 版发布日志：每个版本的更新内容、功能改进与问题修复记录。',
   'releases.empty': '此平台的发布日志尚未收录。',
   'releases.source': '查看原始发布日志',
