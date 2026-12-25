@@ -9,7 +9,7 @@ export function Footer() {
   const location = useLocation()
 
   return (
-    <footer className="glass-footer">
+    <footer className="glass-footer safe-area-footer">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="lg:max-w-sm">

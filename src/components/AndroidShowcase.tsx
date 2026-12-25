@@ -29,7 +29,7 @@ export function AndroidShowcase() {
                 aria-hidden={active !== index}
                 className="grid w-full shrink-0 grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12"
               >
-                <div className="flex h-[380px] sm:h-[480px] justify-center px-4 py-4">
+                <div className="flex min-h-[380px] sm:min-h-[480px] justify-center px-4 py-4">
                   <img
                     src={`/screenshots/android-${key}.jpg`}
                     alt={t(`android.showcase.${key}.title`)}

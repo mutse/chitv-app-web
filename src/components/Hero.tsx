@@ -17,7 +17,7 @@ export function Hero() {
   ]
 
   return (
-    <section className="min-h-screen flex items-center pt-24 pb-12">
+    <section className="min-h-svh flex items-center pt-24 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="text-center md:text-left">

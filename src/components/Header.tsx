@@ -18,8 +18,8 @@ export function Header() {
   ].map((link) => ({ ...link, active: pathname === link.to }))
 
   return (
-    <header className="fixed inset-x-0 top-2 z-50 px-3 sm:px-6 lg:px-8">
-      <div className="relative mx-auto max-w-[76rem]">
+    <header className="fixed inset-x-0 top-0 z-50 safe-area-header">
+      <div className="relative mx-auto max-w-7xl">
         <GlassRefraction />
         <div className="relative flex h-14 items-center justify-between px-3 sm:px-5">
           <div className="flex items-center gap-1">
