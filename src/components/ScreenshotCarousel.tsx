@@ -47,7 +47,7 @@ export function ScreenshotCarousel() {
               onClick={() => setActive(index)}
               aria-pressed={active === index}
               aria-label={`${t('hero.screenshots')} · ${label}`}
-              className={`min-h-10 cursor-pointer rounded-full px-4 text-sm font-medium ${active === index ? 'text-primary' : 'text-text-secondary hover:text-primary'}`}
+              className={`min-h-11 cursor-pointer rounded-full px-4 text-sm font-medium ${active === index ? 'text-primary' : 'text-text-secondary hover:text-primary'}`}
             >
               {label}
             </button>

@@ -10,7 +10,7 @@ export function Privacy() {
     <>
       <PageMeta titleKey="meta.privacy.title" descKey="meta.privacy.desc" />
       <section className="pt-32 pb-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl sm:text-5xl font-bold mb-4">
             <span>{t('privacy.title')}</span>
           </h1>
